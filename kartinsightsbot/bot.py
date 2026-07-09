@@ -27,8 +27,8 @@ def run(config: Config) -> None:
             posts = scanner.scan_new_posts()
             for post in posts:
                 result = analyzer.request_analysis(post)
-                if result:
-                    replier.reply(result)
+                if result and replier.reply(result):
+                    scanner.mark_processed(post.post_id)
         except Exception:
             logger.exception("Error during scan cycle")
 

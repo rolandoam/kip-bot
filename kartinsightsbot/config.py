@@ -15,6 +15,7 @@ class Config:
     kartinsights_api_key: str
     subreddits: list[str] = field(default_factory=lambda: ["Karting"])
     scan_interval: int = 300
+    state_path: str = "kip-bot-state.json"
 
     @classmethod
     def from_env(cls) -> Config:
@@ -32,4 +33,5 @@ class Config:
                 if s.strip()
             ],
             scan_interval=int(os.getenv("SCAN_INTERVAL", "300")),
+            state_path=os.getenv("STATE_PATH", "kip-bot-state.json"),
         )
